@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分区顺序写硬盘模拟器</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>分区顺序写硬盘 · 档案扫描件存储模拟器</h1>
+  <div class="controls">
+    <button id="btnRun">开始一个月模拟</button>
+    <button id="btnReset">重置</button>
+    <span class="fault">
+      故障注入：区域
+      <input id="faultZone" type="number" min="1" value="1" style="width:64px">
+      <button id="btnRO" class="sec">置只读</button>
+      <button id="btnOff" class="sec">置离线</button>
+    </span>
+    <span id="status" class="status">未开始</span>
+  </div>
+</header>
+
+<section class="metrics" id="metrics"></section>
+
+<section>
+  <h2>打开中的区域数量随时间变化</h2>
+  <canvas id="chart" width="1100" height="240"></canvas>
+  <div class="legend">
+    <span class="dot open"></span>打开区域数（上限 <b id="maxOpenLbl"></b>）
+    <span class="dot active"></span>激活区域数=打开+关闭（上限 <b id="maxActiveLbl"></b>）
+  </div>
+</section>
+
+<section>
+  <h2>区域状态与写指针</h2>
+  <div class="legend states">
+    <span class="chip st-empty">空</span>
+    <span class="chip st-imp">隐式打开</span>
+    <span class="chip st-exp">显式打开</span>
+    <span class="chip st-closed">关闭</span>
+    <span class="chip st-full">写满</span>
+    <span class="chip st-ro">只读</span>
+    <span class="chip st-off">离线</span>
+    <span class="chip st-conv">普通区域</span>
+  </div>
+  <div id="zones" class="zones"></div>
+</section>
+
+<section>
+  <h2>自测对照结果</h2>
+  <div id="diffs" class="diffs"></div>
+  <pre id="report" class="report">模拟完成后显示……</pre>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
